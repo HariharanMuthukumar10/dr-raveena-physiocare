@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* VitalMotion token system — deep clinical teal + warm ochre */
+    --background: 210 33% 98%;
+    --foreground: 218 41% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 41% 13%;
+
+    --primary: 207 54% 23%;
+    --primary-foreground: 210 33% 98%;
+
+    --secondary: 158 17% 92%;
+    --secondary-foreground: 218 41% 13%;
+
+    --accent: 38 58% 45%;
+    --accent-foreground: 210 33% 98%;
+
+    --muted: 210 18% 94%;
+    --muted-foreground: 215 14% 39%;
+
+    --sage: 164 20% 52%;
+
+    --border: 210 18% 88%;
+    --input: 210 18% 88%;
+    --ring: 207 54% 23%;
+    --destructive: 6 74% 47%;
+    --destructive-foreground: 42 24% 97%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 218 42% 8%;
+    --foreground: 210 25% 94%;
+
+    --card: 217 35% 11%;
+    --card-foreground: 210 25% 94%;
+
+    --primary: 163 42% 58%;
+    --primary-foreground: 218 42% 8%;
+
+    --secondary: 216 26% 16%;
+    --secondary-foreground: 210 25% 94%;
+
+    --accent: 42 70% 62%;
+    --accent-foreground: 218 42% 8%;
+
+    --muted: 216 26% 16%;
+    --muted-foreground: 210 12% 66%;
+
+    --sage: 164 21% 40%;
+
+    --border: 216 22% 21%;
+    --input: 216 22% 21%;
+    --ring: 163 42% 58%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 90% -10%, hsl(var(--accent) / 0.08), transparent),
+      radial-gradient(50rem 25rem at -10% 20%, hsl(var(--primary) / 0.10), transparent);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)];
+  }
+  .glass-strong {
+    @apply bg-card/80 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_40px_rgb(0,0,0,0.10)];
+  }
+  .eyebrow {
+    @apply text-xs tracking-[0.2em] uppercase text-accent font-mono font-medium;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+}
+
+.recovery-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+.recovery-path.animate {
+  animation: draw-line 2.4s cubic-bezier(0.65,0,0.35,1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
