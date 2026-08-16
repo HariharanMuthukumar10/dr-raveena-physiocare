@@ -2,7 +2,7 @@ services:
   - type: web
     name: drraveena-physiocare-api
     runtime: python
-    plan: starter
+    plan: free
     branch: main
     rootDir: backend
     buildCommand: pip install -r requirements.txt
@@ -22,7 +22,7 @@ services:
       - key: PHYSIOTHERAPIST_EMAIL
         sync: false
       - key: MAIL_ENABLED
-        value: "true"
+        value: "false"
       - key: MAIL_USERNAME
         sync: false
       - key: MAIL_PASSWORD
@@ -40,7 +40,7 @@ services:
       - key: MAIL_SSL_TLS
         value: "false"
       - key: GOOGLE_CALENDAR_ENABLED
-        value: "true"
+        value: "false"
       - key: GOOGLE_SERVICE_ACCOUNT_JSON
         sync: false
       - key: GOOGLE_CALENDAR_ID
@@ -50,6 +50,6 @@ services:
 
 databases:
   - name: drraveenaphysiocare-db
-    plan: starter
+    plan: free
     databaseName: drraveenaphysiocare
     user: drraveenaphysiocare
